@@ -39,7 +39,7 @@ Tasks の data source を `notion-fetch` で1回取り、fields.md の「必須5
 | Title | ✅ | 何をするかが分かる1行（「〜を作る」「〜を確認する」） | 質問 |
 | Assignee | ✅ | 「自分」「私」→ `notion-get-users {"user_id":"self"}`。名前 → `{"query":"<名前>"}` | 質問（先頭の選択肢は「自分」） |
 | Epics | ✅ | STEP 3 で探す | 質問（候補3件） |
-| Due Date | ✅ | 「金曜」「来週末」は今日から `YYYY-MM-DD` に直す。**曜日は暗算せず `date` か `python3` で確かめる** | 質問 |
+| Due by | ✅ | 「金曜」「来週末」は今日から `YYYY-MM-DD` に直す。**曜日は暗算せず `date` か `python3` で確かめる** | 質問 |
 | Status | ✅ | 指定が無ければ `Not started` | 聞かない（既定値） |
 | Priority・Start Date・Est. hours・PR・URL | 任意 | 会話にあれば入れる | **聞かない**（空欄のまま） |
 | 本文 | 任意 | Why / What / How を会話から要約 | 見出しだけ残す |
@@ -59,7 +59,7 @@ Tasks の data source を `notion-fetch` で1回取り、fields.md の「必須5
 `AskUserQuestion` で**1回にまとめて**聞く（1項目ずつ往復しない・最大4問）。
 
 - 選択肢は2〜4件。自由入力は自動で付く「Other」に任せる
-- Due Date の選択肢には日付を入れる（例「今週金曜 2026-10-02」）
+- Due by の選択肢には日付を入れる（例「今週金曜 2026-10-02」）
 - 同じ名前のメンバーが複数いたら、メールの一部を添えて区別する
 
 ## STEP 5｜プレビューと確認（省略禁止）

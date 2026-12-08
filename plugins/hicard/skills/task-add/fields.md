@@ -9,7 +9,7 @@
 | `Title` | title | `"〇〇を作る"` |
 | `Assignee` | person | `"[\"user://<user id>\"]"`（**JSON 配列を文字列にしたもの**。複数可） |
 | `Epics` | relation → [PJ] Epics | `"[\"https://app.notion.com/p/<32桁のID>\"]"`（**JSON 配列を文字列にしたもの**） |
-| `Due Date` | date | `"date:Due Date:start": "2026-10-02"` と `"date:Due Date:is_datetime": 0` |
+| `Due by` | date | `"date:Due by:start": "2026-10-02"` と `"date:Due by:is_datetime": 0` |
 | `Status` | status | `"Not started"`（ほかに `Ready` / `In progress` / `Review`。`Done` `Archive` で作らない） |
 
 ## 任意の列（会話にあるときだけ入れる）
@@ -67,7 +67,7 @@ WHERE "Epics" LIKE ? AND "Title" = ?
 ### 作成後の確認（STEP 7）
 
 ```sql
-SELECT "userDefined:ID", "Title", "Status", "Assignee", "Epics", "date:Due Date:start"
+SELECT "userDefined:ID", "Title", "Status", "Assignee", "Epics", "date:Due by:start"
 FROM "collection://633304e7-495e-4a00-a41e-d53e369dc238"
 WHERE url LIKE ?
 -- params: ["%<作成したページの32桁ID>%"]
@@ -78,7 +78,7 @@ WHERE url LIKE ?
 ## なぜこの5つが必須か
 
 - **Title・Assignee・Epics**: 無いと「誰の・どの仕事か」が分からず、`My Tasks`・`By Project` ビューに出てこない
-- **Due Date**: 無いと期限切れの警告（`tasks` スキル）が効かない。以前は期限の入っていないタスクが多数を占めていたので、起票の入口で揃える
+- **Due by**: 無いと期限切れの警告（`tasks` スキル）が効かない。以前は期限の入っていないタスクが多数を占めていたので、起票の入口で揃える
 - **Status**: 空だとステータス別の集計で「未設定」に落ちる。既定値 `Not started` で埋めるので、本人に手間は掛からない
 
 任意項目を聞かないのは、**聞く項目が増えるほど起票そのものをしなくなる**から。入れたければ会話で言えば入る。
@@ -87,7 +87,7 @@ WHERE url LIKE ?
 
 | # | 事実 | どうする |
 |---|---|---|
-| 1 | Tasks の期限の列は `Due Date`。**`Due by` は Epics 側の列**（名前が似ている） | STEP 1 で列名を実物と照らす |
+| 1 | Tasks の期限の列は `Due by`。名前は `Due by`→`Due Date`→`Due by` と何度も変わった（2026-12-08 に `Due Date` で起票が止まった） | STEP 1 で列名を実物と照らす |
 | 2 | Epic の列は `Epics`。以前は `[PJ]Epics` という名前だった | 同上。古い名前で書かない |
 | 3 | テンプレート（`template_id`）と本文（`content`）は同時に指定できない | テンプレートは使わず、同じ見出しを本文に書く |
 | 4 | 曜日から日付への変換を暗算すると1日ずれる | `date` か `python3` で確かめてからプレビューに出す |
